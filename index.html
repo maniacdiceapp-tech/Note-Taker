@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manak's Notes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Manak's Notes</h1>
+        <div>
+            <button class="add-note-btn" onclick="openNoteDialog()">+ Add Note</button>
+            <button id="themeToggleBtn" class="theme-toggle-btn">🌓</button>
+            <select id="fontSelector" class="font-selector" onchange="changeFont(event)">
+                <option value="Poppins">Poppins</option>
+                <option value="Roboto">Roboto</option>
+                <option value="Times New Roman">Times New Roman</option>
+            </select>
+        </div>
+    </header>
+
+    <main id="notesContainer" class="notes-grid">
+
+    </main>
+
+    <dialog id="noteDialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="dialogTitle">Add New Note</h2>
+                <button class="close-btn" onclick="closeNoteDialog()">x</button>
+            </div>
+
+            <form id="noteForm">
+                <div class="form-group">
+                    <label for="noteTitle" class="form-label">Title</label>
+                    <input type="text" id="noteTitle" class="form-input" placeholder="Enter note title..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="noteContent" class="form-label">Content</label>
+                    <textarea id="noteContent" class="form-textarea" placeholder="Write your note here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="noteColor" class="form-label">Note Color</label>
+                    <select id="noteColor" class="form-input">
+                        <option value="yellow">Yellow</option>
+                        <option value="blue">Blue</option>
+                        <option value="green">Green</option>
+                        <option value="pink">Pink</option>
+                    </select>
+                </div>
+
+                <div class="dialog-action">
+                    <button type="button" class="cancle-btn" onclick="closeNoteDialog()">Cancle</button>
+                    <button type="submit" class="save-btn">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+</body>
+</html>
